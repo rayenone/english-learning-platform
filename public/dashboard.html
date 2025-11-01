@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - English Learning Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EnglishAI</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/dashboard" class="nav-link active">Dashboard</a>
+                <a href="/courses" class="nav-link">Courses</a>
+                <a href="/chat" class="nav-link">AI Tutor</a>
+                <a href="/progress" class="nav-link">Progress</a>
+                <div class="nav-user">
+                    <div class="user-dropdown">
+                        <button class="user-btn" id="user-dropdown-btn">
+                            <img src="/images/default-avatar.png" alt="User" class="user-avatar">
+                            <span id="user-name">Loading...</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu" id="user-dropdown-menu">
+                            <a href="/profile" class="dropdown-item">
+                                <i class="fas fa-user"></i> Profile
+                            </a>
+                            <a href="/settings" class="dropdown-item">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                            <a href="/subscription" class="dropdown-item">
+                                <i class="fas fa-credit-card"></i> Subscription
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Dashboard Overview -->
+        <section id="dashboard" class="dashboard-section active">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1>Welcome back, <span id="welcome-name">Student</span>!</h1>
+                    <p>Continue your English learning journey</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-courses">0</h3>
+                            <p>Courses Completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-lessons">0</h3>
+                            <p>Lessons Completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="study-time">0h</h3>
+                            <p>Study Time</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="current-streak">0</h3>
+                            <p>Day Streak</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Content -->
+                <div class="dashboard-content">
+                    <!-- Continue Learning -->
+                    <div class="dashboard-section-content">
+                        <h2>Continue Learning</h2>
+                        <div class="continue-learning" id="continue-learning">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+
+                    <!-- Recommended Courses -->
+                    <div class="dashboard-section-content">
+                        <h2>Recommended for You</h2>
+                        <div class="recommended-courses" id="recommended-courses">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="dashboard-section-content">
+                        <h2>Recent Activity</h2>
+                        <div class="recent-activity" id="recent-activity">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="dashboard-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>All Courses</h2>
+                    <div class="course-filters">
+                        <select id="level-filter">
+                            <option value="">All Levels</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="elementary">Elementary</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="upper-intermediate">Upper Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="grammar">Grammar</option>
+                            <option value="vocabulary">Vocabulary</option>
+                            <option value="conversation">Conversation</option>
+                            <option value="business">Business</option>
+                            <option value="academic">Academic</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="courses-grid" id="all-courses-grid">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Chat Section -->
+        <section id="chat" class="dashboard-section">
+            <div class="container">
+                <div class="chat-section">
+                    <div class="chat-sidebar">
+                        <h3>Conversation Starters</h3>
+                        <div class="conversation-starters" id="conversation-starters">
+                            <!-- Dynamic content -->
+                        </div>
+                        <button class="btn btn-outline btn-full" id="clear-chat">
+                            <i class="fas fa-trash"></i> Clear History
+                        </button>
+                    </div>
+                    <div class="chat-main">
+                        <div class="chat-header">
+                            <div class="chat-info">
+                                <i class="fas fa-robot"></i>
+                                <div>
+                                    <h3>AI English Tutor</h3>
+                                    <span class="chat-status">
+                                        <span class="status-dot"></span>
+                                        Online
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message ai">
+                                <div class="message-content">
+                                    <p>Hello! I'm your AI English tutor. How can I help you improve your English today?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <div class="chat-input">
+                                <input type="text" id="chat-input" placeholder="Type your message...">
+                                <button class="voice-btn" id="voice-btn">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <button class="send-btn" id="send-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="dashboard-section">
+            <div class="container">
+                <div class="progress-header">
+                    <h2>Your Progress</h2>
+                    <div class="progress-filters">
+                        <select id="progress-timeframe">
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="90">Last 90 days</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="progress-content">
+                    <!-- Progress Charts -->
+                    <div class="progress-charts">
+                        <div class="chart-card">
+                            <h3>Daily Activity</h3>
+                            <canvas id="daily-activity-chart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Category Performance</h3>
+                            <canvas id="category-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="achievements-section">
+                        <h3>Achievements</h3>
+                        <div class="achievements-grid" id="achievements-grid">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="shared/auth-utils.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

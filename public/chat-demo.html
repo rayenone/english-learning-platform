@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tutor Demo - English Learning Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EnglishAI</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/courses" class="nav-link">Courses</a>
+                <a href="/chat-demo" class="nav-link active">AI Tutor</a>
+                <a href="/features" class="nav-link">Features</a>
+                <a href="/pricing" class="nav-link">Pricing</a>
+            </div>
+            <div class="nav-auth">
+                <a href="/login" class="btn btn-outline">Login</a>
+                <a href="/register" class="btn btn-primary">Sign Up</a>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Demo Banner -->
+    <div class="demo-banner">
+        <div class="container">
+            <i class="fas fa-info-circle"></i>
+            <span>Try our AI tutor Emma for free! No account required for demo.</span>
+        </div>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="tutor-info">
+                <div class="tutor-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="tutor-details">
+                    <h2>Emma - Your AI English Tutor</h2>
+                    <p class="tutor-status">
+                        <span class="status-dot online"></span>
+                        Online and ready to help
+                    </p>
+                </div>
+            </div>
+            <div class="chat-controls">
+                <select id="level-selector" class="level-select">
+                    <option value="Beginner">Beginner Level</option>
+                    <option value="Intermediate">Intermediate Level</option>
+                    <option value="Advanced">Advanced Level</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="message ai-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>Hello! 👋 I'm Emma, your AI English tutor. I'm here to help you improve your English through conversation, grammar practice, and vocabulary building.</p>
+                    <p>What would you like to practice today?</p>
+                </div>
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+
+        <div class="chat-suggestions" id="chat-suggestions">
+            <div class="suggestion-item" data-message="Hello Emma! I'm new to learning English.">
+                <i class="fas fa-hand-wave"></i>
+                <span>I'm new to English</span>
+            </div>
+            <div class="suggestion-item" data-message="Can you help me with grammar?">
+                <i class="fas fa-book"></i>
+                <span>Help with grammar</span>
+            </div>
+            <div class="suggestion-item" data-message="Let's practice conversation!">
+                <i class="fas fa-comments"></i>
+                <span>Practice conversation</span>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <textarea 
+                    id="chat-input" 
+                    placeholder="Type your message here..." 
+                    rows="1"
+                ></textarea>
+                <div class="input-actions">
+                    <button id="grammar-check-btn" class="action-btn" title="Check Grammar">
+                        <i class="fas fa-spell-check"></i>
+                    </button>
+                    <button id="send-btn" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div class="loading-indicator" id="loading-indicator">
+        <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <p>Emma is thinking...</p>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>

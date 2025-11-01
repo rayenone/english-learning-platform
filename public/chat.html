@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tutor - English Learning Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EnglishAI</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/courses" class="nav-link">Courses</a>
+                <a href="/chat" class="nav-link active">AI Tutor</a>
+                <a href="/features" class="nav-link">Features</a>
+                <a href="/pricing" class="nav-link">Pricing</a>
+            </div>
+            <div class="nav-auth">
+                <a href="/login" class="btn btn-outline">Login</a>
+                <a href="/register" class="btn btn-primary">Sign Up</a>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Demo Banner -->
+    <div class="demo-banner">
+        <div class="container">
+            <i class="fas fa-info-circle"></i>
+            <span>Try our AI tutor Emma for free! No account required for demo.</span>
+        </div>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="tutor-info">
+                <div class="tutor-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="tutor-details">
+                    <h2>Emma - Your AI English Tutor</h2>
+                    <p class="tutor-status">
+                        <span class="status-dot online"></span>
+                        Online and ready to help
+                    </p>
+                </div>
+            </div>
+            <div class="chat-controls">
+                <select id="level-selector" class="level-select">
+                    <option value="Beginner">Beginner Level</option>
+                    <option value="Intermediate">Intermediate Level</option>
+                    <option value="Advanced">Advanced Level</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="message ai-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>Hello! 👋 I'm Emma, your AI English tutor. I'm here to help you improve your English through conversation, grammar practice, and vocabulary building.</p>
+                    <p>What would you like to practice today?</p>
+                </div>
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+
+        <div class="chat-suggestions" id="chat-suggestions">
+            <div class="suggestion-item" data-message="Hello Emma! I'm new to learning English.">
+                <i class="fas fa-hand-wave"></i>
+                <span>I'm new to English</span>
+            </div>
+            <div class="suggestion-item" data-message="Can you help me with grammar?">
+                <i class="fas fa-book"></i>
+                <span>Help with grammar</span>
+            </div>
+            <div class="suggestion-item" data-message="Let's practice conversation!">
+                <i class="fas fa-comments"></i>
+                <span>Practice conversation</span>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <textarea 
+                    id="chat-input" 
+                    placeholder="Type your message here..." 
+                    rows="1"
+                ></textarea>
+                <div class="input-actions">
+                    <button id="grammar-check-btn" class="action-btn" title="Check Grammar">
+                        <i class="fas fa-spell-check"></i>
+                    </button>
+                    <button id="send-btn" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div class="loading-indicator" id="loading-indicator">
+        <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <p>Emma is thinking...</p>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>
+                            </a>
+                            <a href="/settings" class="dropdown-item">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                            <a href="/subscription" class="dropdown-item">
+                                <i class="fas fa-credit-card"></i> Subscription
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="chat-main">
+        <div class="chat-container">
+            <!-- Chat Sidebar -->
+            <div class="chat-sidebar">
+                <div class="sidebar-header">
+                    <h3>AI English Tutor</h3>
+                    <div class="tutor-status">
+                        <span class="status-dot online"></span>
+                        <span>Online</span>
+                    </div>
+                </div>
+
+                <!-- Conversation Starters -->
+                <div class="conversation-starters-section">
+                    <h4>Quick Start</h4>
+                    <div class="conversation-starters" id="conversation-starters">
+                        <button class="starter-btn" data-message="Help me practice basic conversation">
+                            <i class="fas fa-comments"></i>
+                            Practice Conversation
+                        </button>
+                        <button class="starter-btn" data-message="I need help with English grammar">
+                            <i class="fas fa-book"></i>
+                            Grammar Help
+                        </button>
+                        <button class="starter-btn" data-message="Can you help me improve my vocabulary?">
+                            <i class="fas fa-spell-check"></i>
+                            Vocabulary Building
+                        </button>
+                        <button class="starter-btn" data-message="I want to practice pronunciation">
+                            <i class="fas fa-microphone"></i>
+                            Pronunciation Practice
+                        </button>
+                        <button class="starter-btn" data-message="Help me prepare for a job interview in English">
+                            <i class="fas fa-briefcase"></i>
+                            Interview Practice
+                        </button>
+                        <button class="starter-btn" data-message="I need help writing emails in English">
+                            <i class="fas fa-envelope"></i>
+                            Email Writing
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat History -->
+                <div class="chat-history-section">
+                    <div class="history-header">
+                        <h4>Recent Conversations</h4>
+                        <button class="btn btn-outline btn-sm" id="clear-history">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="chat-history" id="chat-history">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="chat-settings">
+                    <div class="setting-item">
+                        <label for="difficulty-level">Difficulty Level</label>
+                        <select id="difficulty-level">
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate" selected>Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="focus-area">Focus Area</label>
+                        <select id="focus-area">
+                            <option value="general">General English</option>
+                            <option value="business">Business English</option>
+                            <option value="academic">Academic English</option>
+                            <option value="travel">Travel English</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-info">
+                        <div class="tutor-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="tutor-details">
+                            <h3>AI English Tutor</h3>
+                            <p>Your personal English learning assistant</p>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="btn btn-outline btn-sm" id="export-chat">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai welcome">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                <p>Hello! I'm your AI English tutor. I'm here to help you improve your English skills through conversation, grammar practice, vocabulary building, and more.</p>
+                                <p>What would you like to work on today?</p>
+                            </div>
+                            <div class="message-time">Just now</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <form class="chat-input-form" id="chat-form">
+                        <div class="input-wrapper">
+                            <textarea 
+                                id="chat-input" 
+                                placeholder="Type your message here..." 
+                                rows="1"
+                                maxlength="1000"
+                            ></textarea>
+                            <div class="input-actions">
+                                <button type="button" class="action-btn" id="voice-btn" title="Voice input">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <button type="button" class="action-btn" id="attach-btn" title="Attach file">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                                <button type="submit" class="send-btn" id="send-btn" title="Send message">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="input-footer">
+                            <div class="character-count">
+                                <span id="char-count">0</span>/1000
+                            </div>
+                            <div class="input-hints">
+                                Press Enter to send, Shift+Enter for new line
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Voice Recording Modal -->
+    <div id="voice-modal" class="modal">
+        <div class="modal-content voice-modal-content">
+            <div class="modal-header">
+                <h3>Voice Recording</h3>
+                <button class="modal-close" onclick="closeVoiceModal()">&times;</button>
+            </div>
+            <div class="voice-recorder">
+                <div class="recording-status" id="recording-status">
+                    <i class="fas fa-microphone"></i>
+                    <span>Click to start recording</span>
+                </div>
+                <div class="recording-controls">
+                    <button class="btn btn-primary" id="start-recording">
+                        <i class="fas fa-microphone"></i>
+                        Start Recording
+                    </button>
+                    <button class="btn btn-danger hidden" id="stop-recording">
+                        <i class="fas fa-stop"></i>
+                        Stop Recording
+                    </button>
+                </div>
+                <div class="recording-preview hidden" id="recording-preview">
+                    <audio controls id="audio-preview"></audio>
+                    <div class="preview-actions">
+                        <button class="btn btn-outline" onclick="retryRecording()">
+                            <i class="fas fa-redo"></i>
+                            Retry
+                        </button>
+                        <button class="btn btn-primary" onclick="sendVoiceMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                            Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>

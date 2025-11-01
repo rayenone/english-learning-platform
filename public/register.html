@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - English Learning Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EnglishAI</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/courses" class="nav-link">Courses</a>
+                <a href="/login" class="nav-link">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Form -->
+    <main class="auth-main">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>Start Your Journey</h1>
+                    <p>Create your account and begin mastering English today</p>
+                </div>
+
+                <form id="register-form" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <div class="input-group">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="firstName" name="firstName" required placeholder="First name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <div class="input-group">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="lastName" name="lastName" required placeholder="Last name">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" name="password" required placeholder="Create a password" minlength="8">
+                            <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strength-fill"></div>
+                            </div>
+                            <span class="strength-text" id="strength-text">Password strength</span>
+                        </div>
+                        <small style="color: #718096; font-size: 0.85rem; margin-top: 5px; display: block;">
+                            Must be 8+ characters with uppercase, lowercase, number and special character (@$!%*?&)
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="englishLevel">Current English Level</label>
+                        <div class="input-group">
+                            <i class="fas fa-chart-bar"></i>
+                            <select id="englishLevel" name="englishLevel" required>
+                                <option value="">Select your level</option>
+                                <option value="beginner">Beginner - Just starting to learn</option>
+                                <option value="elementary">Elementary - Basic words and phrases</option>
+                                <option value="intermediate">Intermediate - Can have simple conversations</option>
+                                <option value="upper-intermediate">Upper Intermediate - Good conversational skills</option>
+                                <option value="advanced">Advanced - Fluent with minor errors</option>
+                                <option value="proficient">Proficient - Near-native level</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Learning Goals (select all that apply)</label>
+                        <div class="goals-grid">
+                            <label class="goal-item">
+                                <input type="checkbox" name="learningGoals" value="conversation">
+                                <div class="goal-card">
+                                    <i class="fas fa-comments"></i>
+                                    <span>Conversation</span>
+                                </div>
+                            </label>
+                            <label class="goal-item">
+                                <input type="checkbox" name="learningGoals" value="business">
+                                <div class="goal-card">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span>Business</span>
+                                </div>
+                            </label>
+                            <label class="goal-item">
+                                <input type="checkbox" name="learningGoals" value="academic">
+                                <div class="goal-card">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>Academic</span>
+                                </div>
+                            </label>
+                            <label class="goal-item">
+                                <input type="checkbox" name="learningGoals" value="travel">
+                                <div class="goal-card">
+                                    <i class="fas fa-plane"></i>
+                                    <span>Travel</span>
+                                </div>
+                            </label>
+                            <label class="goal-item">
+                                <input type="checkbox" name="learningGoals" value="exam-prep">
+                                <div class="goal-card">
+                                    <i class="fas fa-certificate"></i>
+                                    <span>Exam Prep</span>
+                                </div>
+                            </label>
+                            <label class="goal-item">
+                                <input type="checkbox" name="learningGoals" value="grammar">
+                                <div class="goal-card">
+                                    <i class="fas fa-book"></i>
+                                    <span>Grammar</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="/terms" target="_blank">Terms of Service</a> and <a href="/privacy" target="_blank">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="newsletter">
+                            <span class="checkmark"></span>
+                            Send me learning tips and course updates via email
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="register-btn">
+                        <span class="btn-text">Create Account</span>
+                        <div class="btn-spinner hidden">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </button>
+
+                    <div class="auth-divider">
+                        <span>or</span>
+                    </div>
+
+                    <button type="button" class="btn btn-outline btn-full social-btn">
+                        <i class="fab fa-google"></i>
+                        Continue with Google
+                    </button>
+
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="/login">Sign in here</a></p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="auth-sidebar">
+                <div class="progress-steps">
+                    <h3>What's Next?</h3>
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Complete Registration</h4>
+                            <p>Fill out your profile and learning preferences</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Take Assessment</h4>
+                            <p>Quick test to determine your starting level</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Start Learning</h4>
+                            <p>Begin with personalized courses and AI tutor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"This platform helped me improve my English so much! The AI tutor is amazing."</p>
+                        <div class="testimonial-author">
+                            <strong>Maria S.</strong>
+                            <span>Advanced Student</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

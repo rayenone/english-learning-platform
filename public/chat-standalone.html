@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tutor Standalone Demo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EnglishAI - AI Tutor Demo</span>
+                </a>
+            </div>
+            <div class="nav-auth">
+                <a href="/login" class="btn btn-outline">Login to Full App</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="demo-banner">
+        <div class="container">
+            <i class="fas fa-info-circle"></i>
+            <span>This is a standalone demo of our AI tutor, Emma.</span>
+        </div>
+    </div>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="tutor-info">
+                <div class="tutor-avatar"><i class="fas fa-robot"></i></div>
+                <div class="tutor-details">
+                    <h2>Emma - Your AI English Tutor</h2>
+                    <p class="tutor-status"><span class="status-dot online"></span>Online</p>
+                </div>
+            </div>
+            <div class="chat-controls">
+                <select id="level-selector" class="level-select">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="message ai-message">
+                <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="message-content"><p>Hello! I'm Emma. Let's practice English!</p></div>
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+
+        <div class="chat-suggestions" id="chat-suggestions">
+            <div class="suggestion-item" data-message="Hello Emma!"><span>Hello Emma!</span></div>
+            <div class="suggestion-item" data-message="Help me with grammar"><span>Help with grammar</span></div>
+            <div class="suggestion-item" data-message="Let's practice conversation"><span>Practice conversation</span></div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <textarea id="chat-input" placeholder="Type your message..." rows="1"></textarea>
+                <div class="input-actions">
+                    <button id="send-btn" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sendBtn = document.getElementById('send-btn');
+        const chatInput = document.getElementById('chat-input');
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        document.querySelectorAll('.suggestion-item').forEach(item => {
+            item.addEventListener('click', function() {
+                chatInput.value = this.getAttribute('data-message');
+                sendMessage();
+            });
+        });
+    });
+
+    async function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const message = input.value.trim();
+        if (!message) return;
+
+        displayMessage(message, 'user');
+        input.value = '';
+        showTypingIndicator();
+
+        try {
+            const level = document.getElementById('level-selector').value;
+            const response = await fetch('/api/chat/message', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message, level })
+            });
+
+            if (!response.ok) throw new Error('API Error');
+            const data = await response.json();
+            displayMessage(data.response, 'ai');
+        } catch (error) {
+            displayMessage('Sorry, I am having trouble connecting.', 'ai');
+        } finally {
+            hideTypingIndicator();
+        }
+    }
+
+    function displayMessage(content, sender) {
+        const messagesContainer = document.getElementById('chat-messages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}-message`;
+        const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        messageDiv.innerHTML = `
+            <div class="message-avatar"><i class="fas fa-${sender === 'ai' ? 'robot' : 'user'}"></i></div>
+            <div class="message-content"><p>${content.replace(/\n/g, '<br>')}</p></div>
+            <div class="message-time">${timeString}</div>
+        `;
+        messagesContainer.appendChild(messageDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+        const messagesContainer = document.getElementById('chat-messages');
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message ai-message typing-indicator';
+        typingDiv.innerHTML = `
+            <div class="message-avatar"><i class="fas fa-robot"></i></div>
+            <div class="message-content"><div class="typing-dots"><span></span><span></span><span></span></div></div>
+        `;
+        messagesContainer.appendChild(typingDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function hideTypingIndicator() {
+        const indicator = document.querySelector('.typing-indicator');
+        if (indicator) indicator.remove();
+    }
+    </script>
+</body>
+</html>

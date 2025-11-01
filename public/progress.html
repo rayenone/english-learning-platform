@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress - English Learning Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="progress.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/dashboard">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EnglishAI</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/courses" class="nav-link">Courses</a>
+                <a href="/chat" class="nav-link">AI Tutor</a>
+                <a href="/progress" class="nav-link active">Progress</a>
+                <div class="nav-user">
+                    <div class="user-dropdown">
+                        <button class="user-btn" id="user-dropdown-btn">
+                            <img src="/images/default-avatar.png" alt="User" class="user-avatar">
+                            <span id="user-name">Loading...</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu" id="user-dropdown-menu">
+                            <a href="/profile" class="dropdown-item">
+                                <i class="fas fa-user"></i> Profile
+                            </a>
+                            <a href="/settings" class="dropdown-item">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                            <a href="/subscription" class="dropdown-item">
+                                <i class="fas fa-credit-card"></i> Subscription
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="progress-main">
+        <div class="container">
+            <!-- Progress Header -->
+            <div class="progress-header">
+                <div class="header-content">
+                    <h1>Your Learning Progress</h1>
+                    <p>Track your English learning journey and achievements</p>
+                </div>
+                <div class="progress-filters">
+                    <select id="timeframe-filter">
+                        <option value="7">Last 7 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                        <option value="365">Last year</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="courses-completed">0</h3>
+                        <p>Courses Completed</p>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="courses-change">+0</span> this month
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="lessons-completed">0</h3>
+                        <p>Lessons Completed</p>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="lessons-change">+0</span> this month
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="study-time">0h</h3>
+                        <p>Total Study Time</p>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="time-change">+0h</span> this month
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="current-streak">0</h3>
+                        <p>Current Streak</p>
+                        <div class="stat-change">
+                            <i class="fas fa-calendar"></i>
+                            <span id="streak-best">Best: 0 days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Charts -->
+            <div class="progress-charts">
+                <div class="chart-section">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Daily Activity</h3>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #4f46e5;"></span>
+                                    Study Time (hours)
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #10b981;"></span>
+                                    Lessons Completed
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="daily-activity-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Category Performance</h3>
+                            <p>Your progress across different English skills</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="category-performance-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Weekly Progress</h3>
+                            <p>Your learning consistency over time</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="weekly-progress-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Section -->
+            <div class="achievements-section">
+                <div class="section-header">
+                    <h2>Achievements</h2>
+                    <p>Celebrate your learning milestones</p>
+                </div>
+                <div class="achievements-grid" id="achievements-grid">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+
+            <!-- Learning Streaks -->
+            <div class="streaks-section">
+                <div class="section-header">
+                    <h2>Learning Streaks</h2>
+                    <p>Maintain consistency in your learning journey</p>
+                </div>
+                <div class="streaks-container">
+                    <div class="streak-card current">
+                        <div class="streak-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="streak-content">
+                            <h3>Current Streak</h3>
+                            <div class="streak-number" id="current-streak-display">0 days</div>
+                            <p>Keep it up! Study today to maintain your streak.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="streak-card best">
+                        <div class="streak-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="streak-content">
+                            <h3>Best Streak</h3>
+                            <div class="streak-number" id="best-streak-display">0 days</div>
+                            <p>Your longest learning streak so far.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Streak Calendar -->
+                <div class="streak-calendar">
+                    <h4>Activity Calendar</h4>
+                    <div class="calendar-grid" id="streak-calendar">
+                        <!-- Dynamic calendar content -->
+                    </div>
+                    <div class="calendar-legend">
+                        <span>Less</span>
+                        <div class="legend-squares">
+                            <div class="legend-square level-0"></div>
+                            <div class="legend-square level-1"></div>
+                            <div class="legend-square level-2"></div>
+                            <div class="legend-square level-3"></div>
+                            <div class="legend-square level-4"></div>
+                        </div>
+                        <span>More</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity-section">
+                <div class="section-header">
+                    <h2>Recent Activity</h2>
+                    <p>Your latest learning activities</p>
+                </div>
+                <div class="activity-timeline" id="activity-timeline">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+
+            <!-- Goals Section -->
+            <div class="goals-section">
+                <div class="section-header">
+                    <h2>Learning Goals</h2>
+                    <p>Set and track your learning objectives</p>
+                </div>
+                <div class="goals-container" id="goals-container">
+                    <!-- Dynamic content -->
+                </div>
+                <button class="btn btn-primary" id="add-goal-btn">
+                    <i class="fas fa-plus"></i>
+                    Add New Goal
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Goal Modal -->
+    <div id="goal-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Learning Goal</h3>
+                <button class="modal-close" onclick="closeGoalModal()">&times;</button>
+            </div>
+            <form id="goal-form">
+                <div class="form-group">
+                    <label for="goal-title">Goal Title</label>
+                    <input type="text" id="goal-title" required placeholder="e.g., Complete 10 grammar lessons">
+                </div>
+                <div class="form-group">
+                    <label for="goal-type">Goal Type</label>
+                    <select id="goal-type" required>
+                        <option value="">Select goal type</option>
+                        <option value="lessons">Complete Lessons</option>
+                        <option value="courses">Complete Courses</option>
+                        <option value="time">Study Time</option>
+                        <option value="streak">Maintain Streak</option>
+                        <option value="category">Category Mastery</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="goal-target">Target</label>
+                    <input type="number" id="goal-target" required placeholder="e.g., 10">
+                </div>
+                <div class="form-group">
+                    <label for="goal-deadline">Deadline</label>
+                    <input type="date" id="goal-deadline" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeGoalModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Goal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="shared/auth-utils.js"></script>
+    <script src="progress.js"></script>
+</body>
+</html>

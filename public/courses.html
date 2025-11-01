@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - English Learning Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="courses.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EnglishAI</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/courses" class="nav-link active">Courses</a>
+                <a href="/login" class="nav-link">Login</a>
+                <a href="/register" class="nav-link">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="courses-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>English Courses</h1>
+                <p>Choose from our comprehensive library of English courses designed for all levels</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="courses-filters">
+        <div class="container">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="level-filter">Level</label>
+                    <select id="level-filter">
+                        <option value="">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="elementary">Elementary</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="upper-intermediate">Upper Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                        <option value="proficient">Proficient</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                        <option value="grammar">Grammar</option>
+                        <option value="vocabulary">Vocabulary</option>
+                        <option value="conversation">Conversation</option>
+                        <option value="business">Business English</option>
+                        <option value="academic">Academic English</option>
+                        <option value="pronunciation">Pronunciation</option>
+                        <option value="listening">Listening</option>
+                        <option value="writing">Writing</option>
+                        <option value="reading">Reading</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sort-filter">Sort By</label>
+                    <select id="sort-filter">
+                        <option value="createdAt">Newest</option>
+                        <option value="title">Title A-Z</option>
+                        <option value="difficulty">Difficulty</option>
+                        <option value="duration">Duration</option>
+                        <option value="popularity">Most Popular</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <button class="btn btn-outline" id="clear-filters">
+                        <i class="fas fa-times"></i>
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <section class="courses-section">
+        <div class="container">
+            <div class="courses-header">
+                <div class="results-info">
+                    <span id="results-count">Loading courses...</span>
+                </div>
+            </div>
+            
+            <div class="courses-grid" id="courses-grid">
+                <!-- Courses will be loaded dynamically -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination-container" id="pagination-container">
+                <!-- Pagination will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Start Learning?</h2>
+                <p>Join thousands of students improving their English with our AI-powered platform</p>
+                <div class="cta-buttons">
+                    <a href="/register" class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i>
+                        Start Free Trial
+                    </a>
+                    <a href="/chat" class="btn btn-outline btn-large">
+                        <i class="fas fa-robot"></i>
+                        Try AI Tutor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="shared/auth-utils.js"></script>
+    <script src="courses.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription - English Learning Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="subscription.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/dashboard">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EnglishAI</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/courses" class="nav-link">Courses</a>
+                <a href="/chat" class="nav-link">AI Tutor</a>
+                <a href="/progress" class="nav-link">Progress</a>
+                <div class="nav-user">
+                    <div class="user-dropdown">
+                        <button class="user-btn" id="user-dropdown-btn">
+                            <img src="/images/default-avatar.png" alt="User" class="user-avatar">
+                            <span id="user-name">Loading...</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu" id="user-dropdown-menu">
+                            <a href="/profile" class="dropdown-item">
+                                <i class="fas fa-user"></i> Profile
+                            </a>
+                            <a href="/settings" class="dropdown-item">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                            <a href="/subscription" class="dropdown-item active">
+                                <i class="fas fa-credit-card"></i> Subscription
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="subscription-main">
+        <div class="container">
+            <!-- Current Subscription -->
+            <div class="current-subscription" id="current-subscription">
+                <!-- Dynamic content -->
+            </div>
+
+            <!-- Pricing Plans -->
+            <div class="pricing-section">
+                <div class="section-header">
+                    <h2>Choose Your Plan</h2>
+                    <p>Upgrade or change your subscription to unlock more features</p>
+                </div>
+                
+                <div class="pricing-toggle">
+                    <span class="toggle-label">Monthly</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="billing-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">
+                        Yearly
+                        <span class="savings-badge">Save 17%</span>
+                    </span>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Free Plan -->
+                    <div class="pricing-card free">
+                        <div class="plan-header">
+                            <h3>Free</h3>
+                            <div class="price">
+                                <span class="currency">$</span>
+                                <span class="amount">0</span>
+                                <span class="period">/forever</span>
+                            </div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> 3 free courses</li>
+                            <li><i class="fas fa-check"></i> Basic AI chatbot (10 messages/day)</li>
+                            <li><i class="fas fa-check"></i> Progress tracking</li>
+                            <li><i class="fas fa-times"></i> Voice practice</li>
+                            <li><i class="fas fa-times"></i> Certificates</li>
+                            <li><i class="fas fa-times"></i> Priority support</li>
+                        </ul>
+                        <button class="plan-btn current" disabled>Current Plan</button>
+                    </div>
+
+                    <!-- Monthly Plan -->
+                    <div class="pricing-card monthly featured">
+                        <div class="plan-badge">Most Popular</div>
+                        <div class="plan-header">
+                            <h3>Monthly</h3>
+                            <div class="price">
+                                <span class="currency">$</span>
+                                <span class="amount">29.99</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> All courses</li>
+                            <li><i class="fas fa-check"></i> Unlimited AI chatbot</li>
+                            <li><i class="fas fa-check"></i> Voice practice</li>
+                            <li><i class="fas fa-check"></i> Progress tracking</li>
+                            <li><i class="fas fa-check"></i> Certificates</li>
+                            <li><i class="fas fa-check"></i> Email support</li>
+                        </ul>
+                        <button class="plan-btn" data-plan="monthly">Upgrade to Monthly</button>
+                    </div>
+
+                    <!-- Yearly Plan -->
+                    <div class="pricing-card yearly">
+                        <div class="plan-badge savings">Save $60</div>
+                        <div class="plan-header">
+                            <h3>Yearly</h3>
+                            <div class="price">
+                                <span class="currency">$</span>
+                                <span class="amount">299.99</span>
+                                <span class="period">/year</span>
+                            </div>
+                            <div class="price-note">$24.99/month</div>
+                        </div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> All courses</li>
+                            <li><i class="fas fa-check"></i> Unlimited AI chatbot</li>
+                            <li><i class="fas fa-check"></i> Voice practice</li>
+                            <li><i class="fas fa-check"></i> Progress tracking</li>
+                            <li><i class="fas fa-check"></i> Certificates</li>
+                            <li><i class="fas fa-check"></i> Priority support</li>
+                            <li><i class="fas fa-check"></i> Exclusive webinars</li>
+                        </ul>
+                        <button class="plan-btn" data-plan="yearly">Upgrade to Yearly</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing History -->
+            <div class="billing-section">
+                <div class="section-header">
+                    <h2>Billing History</h2>
+                    <p>View and download your payment history</p>
+                </div>
+                <div class="billing-table-container">
+                    <table class="billing-table" id="billing-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Invoice</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="payment-method-section">
+                <div class="section-header">
+                    <h2>Payment Method</h2>
+                    <p>Manage your payment information</p>
+                </div>
+                <div class="payment-method-card" id="payment-method">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content payment-modal">
+            <div class="modal-header">
+                <h3>Complete Your Subscription</h3>
+                <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+            </div>
+            <div class="payment-content">
+                <div class="plan-summary" id="plan-summary">
+                    <!-- Dynamic content -->
+                </div>
+                <div class="payment-form">
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label for="card-element">Card Information</label>
+                            <div id="card-element" class="card-element">
+                                <!-- Stripe Elements will create form elements here -->
+                            </div>
+                            <div id="card-errors" class="card-errors" role="alert"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardholder-name">Cardholder Name</label>
+                            <input type="text" id="cardholder-name" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" onclick="closePaymentModal()">Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="submit-payment">
+                                <span id="payment-btn-text">Subscribe Now</span>
+                                <div id="payment-spinner" class="spinner-sm hidden"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Subscription Modal -->
+    <div id="cancel-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Cancel Subscription</h3>
+                <button class="modal-close" onclick="closeCancelModal()">&times;</button>
+            </div>
+            <div class="cancel-content">
+                <div class="cancel-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h4>Are you sure you want to cancel?</h4>
+                    <p>You'll lose access to premium features at the end of your current billing period.</p>
+                </div>
+                <div class="cancel-benefits">
+                    <h5>You'll lose access to:</h5>
+                    <ul>
+                        <li>Unlimited AI chatbot conversations</li>
+                        <li>Voice practice features</li>
+                        <li>All premium courses</li>
+                        <li>Progress certificates</li>
+                        <li>Priority support</li>
+                    </ul>
+                </div>
+                <div class="cancel-actions">
+                    <button class="btn btn-outline" onclick="closeCancelModal()">Keep Subscription</button>
+                    <button class="btn btn-danger" id="confirm-cancel">Cancel Subscription</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="shared/auth-utils.js"></script>
+    <script src="subscription.js"></script>
+</body>
+</html>
